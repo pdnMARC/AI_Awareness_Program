@@ -1,0 +1,94 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import EventHighlights from "../components/EventHighlights.astro";
+import EventDetails from "../components/EventDetails.astro";
+import TestimonialGrid from "../components/TestimonialGrid.astro";
+import FaqList from "../components/FaqList.astro";
+import CallToAction from "../components/CallToAction.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+
+const [event] = await getCollection("event");
+
+if (!event) {
+  throw new Error("Expected a workshop event entry in src/content/event.");
+}
+
+const faqs = (await getCollection("faq")).sort((left, right) => left.data.order - right.data.order);
+const testimonials = (await getCollection("testimonials")).sort(
+  (left, right) => left.data.order - right.data.order
+);
+
+const eventRender = await event.render();
+const faqItems = await Promise.all(
+  faqs.map(async (entry) => {
+    const rendered = await entry.render();
+
+    return {
+      ...entry.data,
+      Content: rendered.Content
+    };
+  })
+);
+const testimonialItems = await Promise.all(
+  testimonials.map(async (entry) => {
+    const rendered = await entry.render();
+
+    return {
+      ...entry.data,
+      Content: rendered.Content
+    };
+  })
+);
+---
+
+<BaseLayout title={event.data.title} description={event.data.description}>
+  <Hero
+    eyebrow={event.data.eyebrow}
+    title={event.data.title}
+    subtitle={event.data.subtitle}
+    dateLabel={event.data.dateLabel}
+    location={event.data.location}
+    eligibility={event.data.eligibility}
+    registrationStatus={event.data.registrationStatus}
+    primaryAction={event.data.primaryAction}
+    secondaryAction={event.data.secondaryAction}
+    heroStats={event.data.heroStats}
+  />
+
+  <section class="section section--compact">
+    <div class="container story-layout">
+      <div class="story-layout__copy">
+        <SectionHeading
+          eyebrow="About the event"
+          title="A modern landing page built around editable content"
+          description="The narrative content below comes from a Markdown event file, keeping the site's copy separate from the visual components so organizers can update details quickly."
+        />
+
+        <div class="card prose-card">
+          <eventRender.Content />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EventHighlights items={event.data.highlights} />
+  <EventDetails
+    organizer={event.data.organizer}
+    essentials={event.data.essentials}
+    agenda={event.data.agenda}
+    whatToBring={event.data.whatToBring}
+    partners={event.data.partners}
+    registrationStatus={event.data.registrationStatus}
+  />
+  <TestimonialGrid items={testimonialItems} />
+  <FaqList items={faqItems} />
+
+  <CallToAction
+    title="Registration details are coming soon"
+    description={event.data.registrationStatus}
+    primaryAction={event.data.primaryAction}
+    secondaryAction={event.data.secondaryAction}
+  />
+</BaseLayout>

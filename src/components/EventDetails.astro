@@ -1,0 +1,98 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+interface Detail {
+  label: string;
+  value: string;
+}
+
+interface AgendaItem {
+  time: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  organizer: string;
+  essentials: Detail[];
+  agenda: AgendaItem[];
+  whatToBring: string[];
+  partners: string[];
+  registrationStatus: string;
+}
+
+const { organizer, essentials, agenda, whatToBring, partners, registrationStatus } = Astro.props;
+---
+
+<section class="section" id="details">
+  <div class="container">
+    <SectionHeading
+      eyebrow="Workshop details"
+      title="Clear logistics, structured content, and room to expand"
+      description="Key event information sits beside a flexible session overview and practical attendee notes, making the page easy to maintain as the workshop develops."
+    />
+
+    <div class="details-layout">
+      <div class="details-stack">
+        <article class="card">
+          <p class="card__eyebrow">Hosted by</p>
+          <h3>{organizer}</h3>
+
+          <dl class="detail-list">
+            {
+              essentials.map((item) => (
+                <div>
+                  <dt>{item.label}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </article>
+
+        <article class="card">
+          <p class="card__eyebrow">Partners</p>
+          <div class="tag-list">
+            {
+              partners.map((partner) => (
+                <span>{partner}</span>
+              ))
+            }
+          </div>
+        </article>
+      </div>
+
+      <div class="details-stack">
+        <article class="card">
+          <p class="card__eyebrow">Session flow</p>
+          <ol class="timeline">
+            {
+              agenda.map((item) => (
+                <li>
+                  <span>{item.time}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </article>
+
+        <article class="card">
+          <p class="card__eyebrow">What to bring</p>
+          <ul class="check-list">
+            {
+              whatToBring.map((item) => (
+                <li>{item}</li>
+              ))
+            }
+          </ul>
+
+          <p class="detail-note">{registrationStatus}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

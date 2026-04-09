@@ -1,0 +1,40 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+interface FaqItem {
+  question: string;
+  Content: any;
+}
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="section" id="faq">
+  <div class="container">
+    <SectionHeading
+      eyebrow="FAQ"
+      title="Frequently asked questions, powered by Markdown content"
+      description="Each answer lives in its own content file, so the FAQ can grow naturally as students begin asking for more details about the event."
+    />
+
+    <div class="faq-list">
+      {
+        items.map((item, index) => (
+          <details class="faq-item" open={index === 0}>
+            <summary>
+              <span>{item.question}</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__answer">
+              <item.Content />
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

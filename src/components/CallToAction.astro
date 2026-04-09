@@ -1,0 +1,32 @@
+---
+interface Action {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  primaryAction: Action;
+  secondaryAction: Action;
+}
+
+const { title, description, primaryAction, secondaryAction } = Astro.props;
+---
+
+<section class="section section--compact" id="cta">
+  <div class="container">
+    <div class="card cta-card">
+      <div>
+        <p class="eyebrow">Stay tuned</p>
+        <h2>{title}</h2>
+        <p>{description}</p>
+      </div>
+
+      <div class="hero__actions">
+        <a class="button button--primary" href={primaryAction.href}>{primaryAction.label}</a>
+        <a class="button button--secondary" href={secondaryAction.href}>{secondaryAction.label}</a>
+      </div>
+    </div>
+  </div>
+</section>

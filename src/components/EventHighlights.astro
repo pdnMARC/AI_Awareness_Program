@@ -1,0 +1,35 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+interface Highlight {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  items: Highlight[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeading
+      eyebrow="Why this workshop"
+      title="A focused introduction to AI in an engineering context"
+      description="The page is structured around clear learning themes so the event can grow later with speakers, schedules, registration links, and additional content without redesigning the entire site."
+    />
+
+    <div class="card-grid">
+      {
+        items.map((item) => (
+          <article class="card feature-card">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

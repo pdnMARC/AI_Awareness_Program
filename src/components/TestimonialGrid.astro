@@ -1,0 +1,39 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+interface TestimonialItem {
+  author: string;
+  program: string;
+  Content: any;
+}
+
+interface Props {
+  items: TestimonialItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeading
+      eyebrow="Previous feedback"
+      title="A page section ready for quotes, impact stories, and future updates"
+      description="The flyer's feedback is represented as Markdown content, which means organizers can swap in new testimonials by editing individual content files instead of touching the layout."
+    />
+
+    <div class="testimonial-grid">
+      {
+        items.map((item) => (
+          <article class="card testimonial-card">
+            <p class="card__eyebrow">{item.program}</p>
+            <div class="testimonial-card__quote">
+              <item.Content />
+            </div>
+            <p class="testimonial-card__author">{item.author}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

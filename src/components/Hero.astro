@@ -1,0 +1,88 @@
+---
+interface Action {
+  label: string;
+  href: string;
+}
+
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  dateLabel: string;
+  location: string;
+  eligibility: string;
+  registrationStatus: string;
+  primaryAction: Action;
+  secondaryAction: Action;
+  heroStats: Stat[];
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  dateLabel,
+  location,
+  eligibility,
+  registrationStatus,
+  primaryAction,
+  secondaryAction,
+  heroStats
+} = Astro.props;
+---
+
+<section class="hero section" id="top">
+  <div class="container hero__grid">
+    <div class="hero__copy" id="overview">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="hero__lead">{subtitle}</p>
+
+      <div class="hero__actions">
+        <a class="button button--primary" href={primaryAction.href}>{primaryAction.label}</a>
+        <a class="button button--secondary" href={secondaryAction.href}>{secondaryAction.label}</a>
+      </div>
+
+      <p class="hero__note">{registrationStatus}</p>
+    </div>
+
+    <aside class="hero__panel card" aria-label="Workshop essentials">
+      <div class="hero__signal">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <dl class="hero__details">
+        <div>
+          <dt>Date and time</dt>
+          <dd>{dateLabel}</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>{location}</dd>
+        </div>
+        <div>
+          <dt>Eligibility</dt>
+          <dd>{eligibility}</dd>
+        </div>
+      </dl>
+
+      <ul class="hero__stats" aria-label="Workshop highlights">
+        {
+          heroStats.map((stat) => (
+            <li>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</section>
