@@ -9,4 +9,4 @@ The program is centered around four main themes:
 - **modern applications** of AI in engineering and industry
 - the **future landscape** of engineering careers and innovation with AI
 
-The landing page content is intentionally modular, so these topic areas can be expanded later with detailed schedules, speaker lists, or session notes.
+Together, these themes are meant to give students both a strong introduction and a forward-looking view of how AI connects to engineering.
