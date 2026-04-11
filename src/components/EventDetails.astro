@@ -21,7 +21,14 @@ interface Props {
   registrationStatus: string;
 }
 
-const { organizer, essentials, agenda, whatToBring, partners, registrationStatus } = Astro.props;
+const {
+  organizer,
+  essentials,
+  agenda,
+  whatToBring,
+  partners,
+  registrationStatus,
+} = Astro.props;
 ---
 
 <section class="section" id="details">
@@ -51,14 +58,10 @@ const { organizer, essentials, agenda, whatToBring, partners, registrationStatus
         </article>
 
         <article class="card">
-          <p class="card__eyebrow">Partners</p>
-          <div class="tag-list">
-            {
-              partners.map((partner) => (
-                <span>{partner}</span>
-              ))
-            }
-          </div>
+          <p class="card__eyebrow">What to bring</p>
+          <ul class="check-list">
+            {whatToBring.map((item) => <li>{item}</li>)}
+          </ul>
         </article>
       </div>
 
@@ -78,19 +81,6 @@ const { organizer, essentials, agenda, whatToBring, partners, registrationStatus
               ))
             }
           </ol>
-        </article>
-
-        <article class="card">
-          <p class="card__eyebrow">What to bring</p>
-          <ul class="check-list">
-            {
-              whatToBring.map((item) => (
-                <li>{item}</li>
-              ))
-            }
-          </ul>
-
-          <p class="detail-note">{registrationStatus}</p>
         </article>
       </div>
     </div>

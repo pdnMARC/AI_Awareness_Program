@@ -62,9 +62,10 @@ essentials:
     value: "E.O.E. Pereira Theatre, Faculty of Engineering, University of Peradeniya, Kandy"
   - label: "Eligibility"
     value: "Physical Science stream students who completed GCE A/Ls in 2025"
-  - label: "Registration"
-    value: "https://forms.gle/w7XQHXZY9fEn2a628"
+  - label: "Registration Fee"
+    value: Rs. 500
 whatToBring:
+  - "Registration Fee (Rs. 500) - Paid in Cash at the Registration Desk on the Workshop Day"
   - "A notebook or device for taking notes during sessions."
   - "Curiosity about AI, research, engineering, and future technologies."
   - "Questions you want to ask about university life, research pathways, or real-world applications."
