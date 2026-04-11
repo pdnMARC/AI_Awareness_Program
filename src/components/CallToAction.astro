@@ -7,11 +7,30 @@ interface Action {
 interface Props {
   title: string;
   description: string;
+  registerAction: Action;
   primaryAction: Action;
   secondaryAction: Action;
 }
 
-const { title, description, primaryAction, secondaryAction } = Astro.props;
+const { title, description, registerAction, primaryAction, secondaryAction } =
+  Astro.props;
+
+const registrationLink = "https://forms.gle/w7XQHXZY9fEn2a628";
+const isExternalLink = (href: string) =>
+  href.startsWith("http://") || href.startsWith("https://");
+const resolvedRegisterAction = registerAction ?? {
+  label: "Register now",
+  href: registrationLink,
+};
+const resolvedPrimaryAction = primaryAction ?? {
+  label: "Explore the FAQ",
+  href: "#faq",
+};
+const resolvedSecondaryAction = secondaryAction ?? {
+  label: "View workshop details",
+  href: "#details",
+};
+const descriptionIsLink = isExternalLink(description);
 ---
 
 <section class="section section--compact" id="cta">
@@ -20,12 +39,38 @@ const { title, description, primaryAction, secondaryAction } = Astro.props;
       <div>
         <p class="eyebrow">Stay tuned</p>
         <h2>{title}</h2>
-        <p>{description}</p>
+        <!-- {
+          descriptionIsLink ? (
+            <p>
+              <a href={description} target="_blank" rel="noreferrer">
+                {description}
+              </a>
+            </p>
+          ) : (
+            <p>{description}</p>
+          )
+        } -->
       </div>
 
       <div class="hero__actions">
-        <a class="button button--primary" href={primaryAction.href}>{primaryAction.label}</a>
-        <a class="button button--secondary" href={secondaryAction.href}>{secondaryAction.label}</a>
+        <a
+          class="button button--primary"
+          href={resolvedRegisterAction.href}
+          target={isExternalLink(resolvedRegisterAction.href)
+            ? "_blank"
+            : undefined}
+          rel={isExternalLink(resolvedRegisterAction.href)
+            ? "noreferrer"
+            : undefined}
+        >
+          {resolvedRegisterAction.label}
+        </a>
+        <a class="button button--secondary" href={resolvedPrimaryAction.href}
+          >{resolvedPrimaryAction.label}</a
+        >
+        <a class="button button--secondary" href={resolvedSecondaryAction.href}
+          >{resolvedSecondaryAction.label}</a
+        >
       </div>
     </div>
   </div>

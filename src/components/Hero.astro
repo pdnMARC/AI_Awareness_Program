@@ -1,4 +1,6 @@
 ---
+import CountdownTimer from "./CountdownTimer.astro";
+
 interface Action {
   label: string;
   href: string;
@@ -17,6 +19,12 @@ interface Props {
   location: string;
   eligibility: string;
   registrationStatus: string;
+  countdown: {
+    label: string;
+    target: string;
+    note: string;
+  };
+  registerAction: Action;
   primaryAction: Action;
   secondaryAction: Action;
   heroStats: Stat[];
@@ -30,10 +38,29 @@ const {
   location,
   eligibility,
   registrationStatus,
+  countdown,
+  registerAction,
   primaryAction,
   secondaryAction,
-  heroStats
+  heroStats,
 } = Astro.props;
+
+const registrationLink = "https://forms.gle/w7XQHXZY9fEn2a628";
+const isExternalLink = (href: string) =>
+  href.startsWith("http://") || href.startsWith("https://");
+const resolvedRegisterAction = registerAction ?? {
+  label: "Register now",
+  href: registrationLink,
+};
+const resolvedPrimaryAction = primaryAction ?? {
+  label: "Explore the FAQ",
+  href: "#faq",
+};
+const resolvedSecondaryAction = secondaryAction ?? {
+  label: "View workshop details",
+  href: "#details",
+};
+const registrationStatusIsLink = isExternalLink(registrationStatus);
 ---
 
 <section class="hero section" id="top">
@@ -44,45 +71,81 @@ const {
       <p class="hero__lead">{subtitle}</p>
 
       <div class="hero__actions">
-        <a class="button button--primary" href={primaryAction.href}>{primaryAction.label}</a>
-        <a class="button button--secondary" href={secondaryAction.href}>{secondaryAction.label}</a>
+        <a
+          class="button button--primary"
+          href={resolvedRegisterAction.href}
+          target={isExternalLink(resolvedRegisterAction.href)
+            ? "_blank"
+            : undefined}
+          rel={isExternalLink(resolvedRegisterAction.href)
+            ? "noreferrer"
+            : undefined}
+        >
+          {resolvedRegisterAction.label}
+        </a>
+        <a class="button button--secondary" href={resolvedPrimaryAction.href}
+          >{resolvedPrimaryAction.label}</a
+        >
+        <a class="button button--secondary" href={resolvedSecondaryAction.href}
+          >{resolvedSecondaryAction.label}</a
+        >
       </div>
 
-      <p class="hero__note">{registrationStatus}</p>
+      <!-- {
+        registrationStatusIsLink ? (
+          <p class="hero__note">
+            <a href={registrationStatus} target="_blank" rel="noreferrer">
+              {registrationStatus}
+            </a>
+          </p>
+        ) : (
+          <p class="hero__note">{registrationStatus}</p>
+        )
+      } -->
     </div>
 
     <aside class="hero__panel card" aria-label="Workshop essentials">
-      <div class="hero__signal">
-        <span></span>
-        <span></span>
-        <span></span>
+      <div class="hero__panel-main">
+        <div class="hero__signal">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <dl class="hero__details">
+          <div class="hero__detail-item">
+            <dt>Date and time</dt>
+            <dd>{dateLabel}</dd>
+          </div>
+          <div class="hero__detail-item">
+            <dt>Location</dt>
+            <dd>{location}</dd>
+          </div>
+          <div class="hero__detail-item">
+            <dt>Eligibility</dt>
+            <dd>{eligibility}</dd>
+          </div>
+        </dl>
       </div>
 
-      <dl class="hero__details">
-        <div>
-          <dt>Date and time</dt>
-          <dd>{dateLabel}</dd>
-        </div>
-        <div>
-          <dt>Location</dt>
-          <dd>{location}</dd>
-        </div>
-        <div>
-          <dt>Eligibility</dt>
-          <dd>{eligibility}</dd>
-        </div>
-      </dl>
+      <div class="hero__panel-secondary">
+        <CountdownTimer
+          label={countdown.label}
+          target={countdown.target}
+          note={countdown.note}
+        />
 
-      <ul class="hero__stats" aria-label="Workshop highlights">
-        {
-          heroStats.map((stat) => (
-            <li>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </li>
-          ))
-        }
-      </ul>
+        <ul class="hero__stats" aria-label="Workshop highlights">
+          {
+            heroStats.map((stat) => (
+              <li>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </aside>
   </div>
 </section>

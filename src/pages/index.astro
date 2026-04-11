@@ -52,6 +52,8 @@ const testimonialItems = await Promise.all(
     location={event.data.location}
     eligibility={event.data.eligibility}
     registrationStatus={event.data.registrationStatus}
+    countdown={event.data.countdown}
+    registerAction={event.data.registerAction}
     primaryAction={event.data.primaryAction}
     secondaryAction={event.data.secondaryAction}
     heroStats={event.data.heroStats}
@@ -86,8 +88,9 @@ const testimonialItems = await Promise.all(
   <FaqList items={faqItems} />
 
   <CallToAction
-    title="Registration details are coming soon"
+    title="Registration is now open"
     description={event.data.registrationStatus}
+    registerAction={event.data.registerAction}
     primaryAction={event.data.primaryAction}
     secondaryAction={event.data.secondaryAction}
   />

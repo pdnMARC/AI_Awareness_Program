@@ -12,6 +12,15 @@ const event = defineCollection({
     eligibility: z.string(),
     organizer: z.string(),
     registrationStatus: z.string(),
+    countdown: z.object({
+      label: z.string(),
+      target: z.string(),
+      note: z.string()
+    }),
+    registerAction: z.object({
+      label: z.string(),
+      href: z.string()
+    }),
     primaryAction: z.object({
       label: z.string(),
       href: z.string()
