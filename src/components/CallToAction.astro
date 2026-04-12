@@ -6,14 +6,12 @@ interface Action {
 
 interface Props {
   title: string;
-  description: string;
   registerAction: Action;
   primaryAction: Action;
   secondaryAction: Action;
 }
 
-const { title, description, registerAction, primaryAction, secondaryAction } =
-  Astro.props;
+const { title, registerAction, primaryAction, secondaryAction } = Astro.props;
 
 const registrationLink = "https://forms.gle/w7XQHXZY9fEn2a628";
 const isExternalLink = (href: string) =>
@@ -30,7 +28,6 @@ const resolvedSecondaryAction = secondaryAction ?? {
   label: "View workshop details",
   href: "#details",
 };
-const descriptionIsLink = isExternalLink(description);
 ---
 
 <section class="section section--compact" id="cta">
@@ -39,17 +36,6 @@ const descriptionIsLink = isExternalLink(description);
       <div>
         <p class="eyebrow">Stay tuned</p>
         <h2>{title}</h2>
-        <!-- {
-          descriptionIsLink ? (
-            <p>
-              <a href={description} target="_blank" rel="noreferrer">
-                {description}
-              </a>
-            </p>
-          ) : (
-            <p>{description}</p>
-          )
-        } -->
       </div>
 
       <div class="hero__actions">

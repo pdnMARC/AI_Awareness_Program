@@ -17,18 +17,9 @@ interface Props {
   essentials: Detail[];
   agenda: AgendaItem[];
   whatToBring: string[];
-  partners: string[];
-  registrationStatus: string;
 }
 
-const {
-  organizer,
-  essentials,
-  agenda,
-  whatToBring,
-  partners,
-  registrationStatus,
-} = Astro.props;
+const { organizer, essentials, agenda, whatToBring } = Astro.props;
 ---
 
 <section class="section" id="details">

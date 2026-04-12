@@ -51,7 +51,6 @@ const testimonialItems = await Promise.all(
     dateLabel={event.data.dateLabel}
     location={event.data.location}
     eligibility={event.data.eligibility}
-    registrationStatus={event.data.registrationStatus}
     countdown={event.data.countdown}
     registerAction={event.data.registerAction}
     primaryAction={event.data.primaryAction}
@@ -81,15 +80,12 @@ const testimonialItems = await Promise.all(
     essentials={event.data.essentials}
     agenda={event.data.agenda}
     whatToBring={event.data.whatToBring}
-    partners={event.data.partners}
-    registrationStatus={event.data.registrationStatus}
   />
   <TestimonialGrid items={testimonialItems} />
   <FaqList items={faqItems} />
 
   <CallToAction
     title="Registration is now open"
-    description={event.data.registrationStatus}
     registerAction={event.data.registerAction}
     primaryAction={event.data.primaryAction}
     secondaryAction={event.data.secondaryAction}
